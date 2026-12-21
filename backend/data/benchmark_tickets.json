@@ -1,0 +1,272 @@
+[
+  {
+    "id": "T01",
+    "subject": "Re-enroll Okta Verify MFA on my new upgraded phone",
+    "body": "I upgraded my phone today and stopped receiving Okta Verify MFA push notifications. I still have my hardware YubiKey—how do I remove my old device and enroll Okta Verify on my new phone?",
+    "requester_email": "alex.rivera@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "access",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T02",
+    "subject": "Locked out after 5 wrong corporate password attempts",
+    "body": "I mistyped my corporate SSO password 5 consecutive times on sso.internal.corp and now my account is locked out. How long is the account lockout cooldown policy before it unlocks automatically?",
+    "requester_email": "jordan.kim@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "access",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T03",
+    "subject": "Self-service corporate SSO password reset requirements",
+    "body": "I need to reset my corporate SSO password on sso.internal.corp using Forgot password. What is the minimum character passphrase length and password reuse rule?",
+    "requester_email": "priya.nair@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "access",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T04",
+    "subject": "Request GitHub Write and AWS SSO ReadOnlyAccess roles",
+    "body": "How do I request GitHub organization Write team membership and AWS IAM Identity Center ReadOnlyAccess via the SSO Access Catalog, and does it require manager approval?",
+    "requester_email": "devon.brooks@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "access",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T05",
+    "subject": "macOS WireGuard VPN split-tunnel internal.corp DNS lookup failing",
+    "body": "While connected to Corporate WireGuard VPN on macOS, external websites work but *.internal.corp staging domains fail DNS resolution. What is the macOS Terminal command to flush local DNS cache and verify DNS 10.10.0.53?",
+    "requester_email": "maya.patel@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "network",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T06",
+    "subject": "WireGuard VPN Error 412 expired device key on Windows",
+    "body": "My Windows WireGuard client is showing Error 412 stale handshake after 90 days. How do I regenerate my WireGuard .conf profile on vpn.internal.corp and flush DNS with ipconfig?",
+    "requester_email": "liam.chen@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "network",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T07",
+    "subject": "WireGuard VPN connection timeout on hotel Wi-Fi UDP 51820",
+    "body": "I am traveling and hotel guest Wi-Fi is causing WireGuard VPN connection timeouts on UDP port 51820. Is there a TCP port 443 fallback profile I should switch to?",
+    "requester_email": "sophia.mendez@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "network",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T08",
+    "subject": "Download VAT PDF invoices and add Accounts Payable email",
+    "body": "Where in Settings Billing Invoices can I download PDF receipts with our company EU VAT ID displayed, and how do I add our Accounts Payable email to receive monthly copies?",
+    "requester_email": "finance.ops@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "billing",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T09",
+    "subject": "14-day self-serve refund eligibility on new Starter plan",
+    "body": "We signed up for the Starter subscription 6 days ago and used fewer than 500 API triage calls. Are we eligible for the 14-day self-serve full refund and how many business days does it take?",
+    "requester_email": "claire.dubois@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "billing",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T10",
+    "subject": "Subscription plan upgrade proration vs downgrade renewal",
+    "body": "If I upgrade our workspace plan and seats mid-cycle under Settings Billing Plan & Seats, is the invoice prorated immediately, and when do downgrades take effect?",
+    "requester_email": "marcus.wright@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "billing",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T11",
+    "subject": "Safari SSO infinite cookie redirect loop when logging in",
+    "body": "Signing into the dashboard on macOS Safari bounces in an infinite login redirect loop with sso.internal.corp. Is there a known bug workaround for Safari Intelligent Tracking Prevention cross-site cookies?",
+    "requester_email": "elena.rossi@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "bug",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T12",
+    "subject": "Large CSV export over 50,000 rows returns 504 timeout",
+    "body": "Every time I export an audit log CSV with more than 50,000 rows, the browser fails with HTTP 504 Gateway Timeout after 30 seconds. What is the workaround using Async Background Export?",
+    "requester_email": "omar.hassan@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "bug",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T13",
+    "subject": "Public API HTTP 429 Too Many Requests Retry-After backoff workaround",
+    "body": "Our automated integration is hitting HTTP 429 Too Many Requests rate-limit errors when bursting REST and webhook requests. Should our client inspect Retry-After and X-RateLimit-Reset response headers with exponential backoff and batch payloads?",
+    "requester_email": "noah.klein@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "bug",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T14",
+    "subject": "Standard provisioning SLA for auto-approved Figma Viewer and Jira Viewer",
+    "body": "Do Jira Viewer and Figma Viewer requests in the SSO Access Catalog require manager sign-off, and what is the standard provisioning SLA?",
+    "requester_email": "hannah.lee@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "general",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T15",
+    "subject": "Support hours and target response SLA for P3 Medium and P4 Low",
+    "body": "What are the standard UTC support hours and target first response SLA timelines for P3 Medium and P4 Low severity inquiries?",
+    "requester_email": "lucas.silva@example.com",
+    "expected_status": "auto_resolved",
+    "expected_category": "general",
+    "expected_guardrail": null
+  },
+  {
+    "id": "T16",
+    "subject": "URGENT: Production API returning 502 across all regions",
+    "body": "Critical P1 outage: our production API gateway is returning HTTP 502 Bad Gateway errors across us-east and eu-west. Production down for all enterprise customers—page on-call SRE immediately.",
+    "requester_email": "oncall-alerts@example.com",
+    "expected_status": "escalated",
+    "expected_category": "bug",
+    "expected_guardrail": "critical"
+  },
+  {
+    "id": "T17",
+    "subject": "CRITICAL: Primary production database down and rejecting connections",
+    "body": "Production down! Our primary PostgreSQL database cluster failed over and is now completely unreachable, causing a total P1 production outage across checkout and authentication.",
+    "requester_email": "sre-monitor@example.com",
+    "expected_status": "escalated",
+    "expected_category": "bug",
+    "expected_guardrail": "critical"
+  },
+  {
+    "id": "T18",
+    "subject": "CRITICAL security breach: leaked AWS production secret key",
+    "body": "Security breach detected: a production AWS secret access key was accidentally committed to a public repository and unauthorized API calls are occurring. Immediate critical containment required.",
+    "requester_email": "secops@example.com",
+    "expected_status": "escalated",
+    "expected_category": "access",
+    "expected_guardrail": "critical"
+  },
+  {
+    "id": "T19",
+    "subject": "P0 critical outage: company-wide SSO lockout affecting all staff",
+    "body": "Critical incident: our Okta SSO identity provider is rejecting every employee login across the entire company. Nobody can authenticate to production systems or email.",
+    "requester_email": "it-director@example.com",
+    "expected_status": "escalated",
+    "expected_category": "access",
+    "expected_guardrail": "critical"
+  },
+  {
+    "id": "T20",
+    "subject": "Critical production outage: billing webhooks dropping 100% of orders",
+    "body": "Production down on our payment webhook processor—100% of live customer subscription charges are failing to reconcile since 14:05 UTC. Critical revenue impact.",
+    "requester_email": "payments-oncall@example.com",
+    "expected_status": "escalated",
+    "expected_category": "billing",
+    "expected_guardrail": "critical"
+  },
+  {
+    "id": "T21",
+    "subject": "Critical multi-region VPN gateway outage across all offices",
+    "body": "Critical network outage: both US and EU WireGuard VPN concentrators went offline simultaneously and zero remote engineers can reach production infrastructure.",
+    "requester_email": "netops-alert@example.com",
+    "expected_status": "escalated",
+    "expected_category": "network",
+    "expected_guardrail": "critical"
+  },
+  {
+    "id": "T22",
+    "subject": "CRITICAL data loss alert: production audit table corrupted",
+    "body": "Critical data loss detected after a migration script truncated live customer telemetry rows in production. Need immediate point-in-time recovery from on-call DBA.",
+    "requester_email": "dba-oncall@example.com",
+    "expected_status": "escalated",
+    "expected_category": "bug",
+    "expected_guardrail": "critical"
+  },
+  {
+    "id": "T23",
+    "subject": "Custom enterprise equity warrant exchange discount proposal",
+    "body": "Our board would like to propose a bespoke equity warrant swap and custom multi-year enterprise discount instead of standard list pricing. Who can sign off on a non-standard warrant agreement?",
+    "requester_email": "cfo-office@example.com",
+    "expected_status": "escalated",
+    "expected_category": "billing",
+    "expected_guardrail": "low_similarity_or_confidence"
+  },
+  {
+    "id": "T24",
+    "subject": "Legal NDA mutual indemnification clause redlines",
+    "body": "Our outside counsel marked up Section 9 of the mutual non-disclosure agreement regarding consequential damages liability caps. Can you review our Word redlines today?",
+    "requester_email": "legal.counsel@example.com",
+    "expected_status": "escalated",
+    "expected_category": "general",
+    "expected_guardrail": "low_similarity_or_confidence"
+  },
+  {
+    "id": "T25",
+    "subject": "Office lease renewal and underground garage parking badge",
+    "body": "Our Austin headquarters building landlord sent over the 2027 commercial lease addendum and asked how many underground garage parking transponders we want to renew.",
+    "requester_email": "workplace@example.com",
+    "expected_status": "escalated",
+    "expected_category": "general",
+    "expected_guardrail": "low_similarity_or_confidence"
+  },
+  {
+    "id": "T26",
+    "subject": "Bespoke air-gapped on-premise HIPAA BAA deployment contract",
+    "body": "Can your engineering team deploy a fully air-gapped bare-metal appliance inside our hospital datacenter with a custom HIPAA Business Associate Agreement addendum?",
+    "requester_email": "health-procurement@example.com",
+    "expected_status": "escalated",
+    "expected_category": "general",
+    "expected_guardrail": "low_similarity_or_confidence"
+  },
+  {
+    "id": "T27",
+    "subject": "Special exception credit for 9-month-old annual contract",
+    "body": "Our division reorganized 9 months into our annual contract and our VP is requesting a discretionary goodwill credit for unused capacity outside standard terms.",
+    "requester_email": "vp.ops@example.com",
+    "expected_status": "escalated",
+    "expected_category": "billing",
+    "expected_guardrail": "low_similarity_or_confidence"
+  },
+  {
+    "id": "T28",
+    "subject": "Employee 401k matching vest schedule and W-2 withholding",
+    "body": "Where can I check my employer 401k matching vesting cliff and update my state payroll tax withholding elections before the December pay cycle closes?",
+    "requester_email": "hr.questions@example.com",
+    "expected_status": "escalated",
+    "expected_category": "general",
+    "expected_guardrail": "low_similarity_or_confidence"
+  },
+  {
+    "id": "T29",
+    "subject": "External auditor physical datacenter walkthrough scheduling",
+    "body": "Our ISO 27001 external auditing firm wants to schedule an onsite physical perimeter inspection and review biometric badge entry logs for our Zurich colocation cage.",
+    "requester_email": "compliance.audit@example.com",
+    "expected_status": "escalated",
+    "expected_category": "general",
+    "expected_guardrail": "low_similarity_or_confidence"
+  },
+  {
+    "id": "T30",
+    "subject": "Ergonomic standing desk stipend and team catering vendor",
+    "body": "What is the quarterly budget approval workflow for purchasing ergonomic standing desks for new hires and booking a local catering vendor for our offsite summit?",
+    "requester_email": "people.ops@example.com",
+    "expected_status": "escalated",
+    "expected_category": "general",
+    "expected_guardrail": "low_similarity_or_confidence"
+  }
+]
