@@ -43,7 +43,13 @@ export default function LogsPage() {
   const [curlOpen, setCurlOpen] = useState(false);
   const [copiedCurl, setCopiedCurl] = useState(false);
 
-  const curlSnippet = `curl -X POST "${API_BASE_URL}/api/v1/webhooks/ingest" \\
+  const publicOrigin =
+    API_BASE_URL ||
+    (curlOpen && typeof window !== "undefined"
+      ? window.location.origin
+      : "https://triageflow.vercel.app");
+
+  const curlSnippet = `curl -X POST "${publicOrigin}/api/v1/webhooks/ingest" \\
   -H "Content-Type: application/json" \\
   -H "X-API-Key: dev-webhook-key" \\
   -d '{

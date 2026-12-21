@@ -18,7 +18,12 @@ import type {
   WebhookDeliveryOut,
 } from "@/types/triage";
 
-const RAW_API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const RAW_API_URL =
+  process.env.NEXT_PUBLIC_API_URL !== undefined
+    ? process.env.NEXT_PUBLIC_API_URL
+    : process.env.NODE_ENV === "development"
+      ? "http://localhost:8000"
+      : "";
 export const API_BASE_URL = RAW_API_URL.replace(/\/+$/, "");
 
 export class ApiError extends Error {
