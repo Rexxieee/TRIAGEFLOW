@@ -2,12 +2,13 @@
 
 **AI-Powered IT & SaaS Workflow Automation, RAG Knowledge Base, and Confidence-Gated Ticket Triage Engine.**
 
-[![Live Ops Dashboard](https://img.shields.io/badge/Live_Ops_Dashboard-Vercel-000000?style=flat&logo=vercel)](#)
-[![API Swagger Docs](https://img.shields.io/badge/API_Swagger_Docs-Render-10b981?style=flat&logo=fastapi)](#)
-[![Demo Video / Screenshots](https://img.shields.io/badge/Demo_Video_%2F_Screenshots-Watch-6366f1?style=flat)](#)
+[![Live Ops Dashboard](https://img.shields.io/badge/Live_Ops_Dashboard-Vercel-000000?style=flat&logo=vercel)](https://triageflow-dun.vercel.app)
+[![API Swagger Docs](https://img.shields.io/badge/API_Swagger_Docs-OpenAPI_3.1-10b981?style=flat&logo=fastapi)](https://triageflow-dun.vercel.app/docs)
 [![Backend Tests](https://img.shields.io/badge/pytest-44_passing-10b981?style=flat&logo=pytest)](#benchmark--test-summary)
 
-> Replace the badge `#` anchors above with your deployed Vercel URL, Render `/docs` URL, and Loom/screenshot showcase link.
+- **Live Ops Console:** https://triageflow-dun.vercel.app
+- **Live API Swagger Docs:** https://triageflow-dun.vercel.app/docs
+- **Health Endpoint:** https://triageflow-dun.vercel.app/api/v1/health
 
 TriageFlow automates Tier-1 IT and SaaS support tickets while preventing LLM hallucinations through strict RAG grounding, a deterministic 5-rule Policy Gate, full per-step execution observability (`workflow_runs`), fault-tolerant outbound webhook/SMTP dispatching with replay, and a dark-mode Next.js Human-in-the-Loop (HITL) Ops Console.
 
@@ -17,9 +18,9 @@ TriageFlow automates Tier-1 IT and SaaS support tickets while preventing LLM hal
 
 ```mermaid
 flowchart LR
-    UI["Next.js 16 Ops Console (Vercel)"]
+    UI["Next.js 16 Ops Console (Vercel Services)"]
     Ext["External Tools (Zendesk / Slack / Zapier)"]
-    API["FastAPI Async API (Render)"]
+    API["FastAPI Async API (Vercel Python Fluid Compute / Render)"]
     PG[("Supabase PostgreSQL + pgvector (HNSW 768-dim)")]
     LLM["Gemini 2.5 Flash & gemini-embedding-001 (google-genai)"]
     Gate["Deterministic 5-Rule Policy Gate"]
@@ -76,9 +77,9 @@ flowchart LR
 External tools (Zendesk, Intercom, Slack Workflows, PagerDuty, Zapier) can push tickets directly into the async triage pipeline using the `X-API-Key` header:
 
 ```bash
-curl -X POST "http://localhost:8000/api/v1/webhooks/ingest" \
+curl -X POST "https://triageflow-dun.vercel.app/api/v1/webhooks/ingest" \
   -H "Content-Type: application/json" \
-  -H "X-API-Key: dev-webhook-key" \
+  -H "X-API-Key: <your-webhook-api-key>" \
   -d '{
     "subject": "Help resetting my Okta MFA authenticator",
     "body": "I upgraded my phone and stopped receiving Okta Verify push notifications.",
@@ -157,7 +158,14 @@ python scripts/benchmark.py --mode live --api-url http://localhost:8000
 
 ---
 
-## Production Deployment (Render + Vercel)
+## Production Deployment (Vercel Services — Single URL, or Render + Vercel)
+
+### Option A: Single-Project Vercel Services (Current Production Setup)
+This repository ships with [`vercel.json`](vercel.json) configured for **Vercel Services** (Beta), deploying both the Next.js 16 Ops Console (`frontend/`) and FastAPI Python Fluid Compute API (`backend/main.py`) under one origin (`https://triageflow-dun.vercel.app`) with `/api/*` and `/docs` rewritten directly to FastAPI.
+
+Set the following Vercel environment variables (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `EMBEDDING_PROVIDER=gemini`, `TRIAGE_PROVIDER=gemini`, `WEBHOOK_API_KEY`, `TRIAGE_CONFIDENCE_THRESHOLD=0.80`, `KB_SIMILARITY_THRESHOLD=0.72`, `RATE_LIMIT_PER_HOUR=20`, `ALLOWED_ORIGINS=*`).
+
+### Option B: Split Hosting (Render Backend + Vercel Frontend)
 
 ### Backend on Render
 This repository includes a ready-to-deploy [`render.yaml`](render.yaml) Blueprint:
